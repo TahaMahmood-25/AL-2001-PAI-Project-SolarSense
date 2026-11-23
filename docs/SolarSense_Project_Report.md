@@ -155,7 +155,7 @@ main.py (menu) connects all of these --> report.py --> outputs/results (TXT)
 
 ### 4.3 Key Implementation Details
 
-**1. Vectorised solar calculation (solar_estimator.py).** The year of hourly irradiance (8,760 values) is cleaned with a boolean mask and reshaped into a 365 × 24 array, one row per day. Converting irradiance to energy uses broadcasting, so a single number (the performance ratio, and later the system size) is applied to every hour at once, and `sum(axis=1)` adds the 24 hours of each day. No Python loop touches the individual hourly values. The recommended size uses the least productive month, so the system still covers the household in winter.
+**1. Vectorised solar calculation (solar_estimator.py).** The year of hourly irradiance (8,760 values) is cleaned with a boolean mask and reshaped into a 365 × 24 array, one row per day. Converting irradiance to energy uses broadcasting, so a single number (the performance ratio, and later the system size) is applied to every hour at once, and `sum(axis=1)` adds the 24 hours of each day. The conversion from hourly irradiance to daily and monthly energy has no Python loop over the hourly values; only the validation of the timestamps and a small step that counts the days in each month use loops. The recommended size uses the least productive month, so the system still covers the household in winter.
 
 ```python
 valid = np.isfinite(radiation) & (radiation >= 0) & (radiation <= 1500)   # boolean mask
