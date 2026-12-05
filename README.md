@@ -9,7 +9,7 @@ SolarSense is a Python console app that helps a household work out what size of 
 | Name | Roll number | What they built |
 |---|---|---|
 | Taha Mahmood (leader) | 25K-0124 | Project structure, appliance classes and appliance table, weather client with offline cache, text matching, console menu and input validation, TXT report |
-| Syed Shahamat Shakeel | 25K-0143 | Pandas analysis, NumPy solar estimator, the two-model comparison, charts, automated tests [confirm and correct this line] |
+| Syed Shahamat Shakeel | 25K-0143 | Pandas analysis, NumPy solar estimator, the two-model comparison, charts, automated tests
 
 ## Setup
 
